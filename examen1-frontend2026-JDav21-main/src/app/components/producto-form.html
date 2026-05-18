@@ -1,0 +1,40 @@
+<h2>Insertar un nuevo Producto</h2>
+
+<form [formGroup]="formulario" (ngSubmit)="guardar()">
+
+  <div>
+    <label>Nombre:</label><br>
+    <input type="text" formControlName="titulo">
+  </div>
+
+  <br>
+  
+  <div>
+    <label>Precio:</label><br>
+    <input type="number" formControlName="precio">
+  </div>
+
+  <br>
+
+  <div>
+    <label>Categoria:</label><br>
+
+    <div *ngFor="let a of categoria">
+      <input
+        type="checkbox"
+        (change)="cambiarCategoria($event, a.idCategoria)"
+      >
+
+      {{ a.nombreCategoria }}
+    </div>
+  </div>
+
+  <br>
+
+  <button type="submit">Guardar Producto</button>
+
+</form>
+
+<br>
+
+<p>{{ mensaje }}</p>
